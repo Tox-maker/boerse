@@ -89,15 +89,13 @@ details ul { list-style: disc; padding-left: 20px; }
 .big.down .rider { border-color: var(--down); }
 .big.mini .rider { --s: 38px; }
 
-.cash { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 60px; text-align: left; border-color: var(--line); border-radius: 16px; padding: 10px 16px; line-height: 1.35; }
 .soon { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; line-height: 1.35; }
-.cash strong, .soon strong { font-size: 18px; }
+.soon strong { font-size: 18px; }
+.soon > span:last-child { text-align: right; }
 .done { font-weight: 700; font-size: 19px; line-height: 1.3; margin-top: 4px; overflow-wrap: anywhere; }
 .dock { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 10px 10px 16px; line-height: 1.35; background: var(--card); border: 1px solid var(--strong); border-radius: 18px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); }
 .dock .main { width: auto; margin: 0; flex: none; }
-.cash span, .sum span { min-width: 0; overflow-wrap: anywhere; }
-.cash span:first-child { flex: none; }
-.cash span:last-child { text-align: right; }
+.soon span, .sum span { min-width: 0; overflow-wrap: anywhere; }
 
 .av { --s: 40px; width: var(--s); height: var(--s); border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-weight: 700; font-size: calc(var(--s) * 0.42); line-height: 1; background: var(--c); color: #161615; flex: none; }
 .av img, .cam img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -115,6 +113,9 @@ details ul { list-style: disc; padding-left: 20px; }
 .who.many button { flex-direction: row; justify-content: flex-start; min-height: 68px; font-size: 16px; text-align: left; }
 .who.many .av { --s: 44px; }
 .ask h1 { font-size: 30px; margin: 2px 0 4px; }
+.stake { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; line-height: 1.3; }
+.stake p { padding: 10px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+.stake strong { font-size: 20px; }
 .head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
 .head .av { --s: 68px; }
 
@@ -175,6 +176,7 @@ details ul { list-style: disc; padding-left: 20px; }
 {
   // Adresse und öffentlicher Schlüssel der Datenbank. Geschützt sind die Daten durch die Funktionen dort.
   const CFG = { url: 'https://lhaqctnfexjtgmvucmjc.supabase.co', key: 'sb_publishable_R52QQnVNhUJlJqG_xQQ-kw_a3uLZRhQ' };
+  const VERSION = 2; // Meldet die Datenbank eine höhere Zahl, lädt sich die App neu.
 
   // ---------- Helfer ----------
 
@@ -210,6 +212,7 @@ details ul { list-style: disc; padding-left: 20px; }
   const eur = v => num(v, 2) + '\u00a0€';
   const coins = v => num(v, 0) + '\u00a0€';
   const gain = v => sign(v, 0.5) + num(Math.abs(v), 0) + '\u00a0€';
+  const shade = v => v <= -0.5 ? 'down' : v >= 0.5 ? 'up' : 'flat';
   const cls = v => v <= -0.05 ? 'down' : v >= 0.05 ? 'up' : 'flat';
   const names = list => list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' und ' + lastOf(list);
   const few = list => list.length > 5 ? [...list.slice(0, 4), (list.length - 4) + ' weitere'] : list;
@@ -318,8 +321,7 @@ details ul { list-style: disc; padding-left: 20px; }
   }
   const remote = token => ({
     state: () => rpc('fb_state', { p_token: token }),
-    vote: (nr, vote, invest) => rpc('fb_vote', { p_token: token, p_nr: nr, p_vote: vote, p_invest: invest }),
-    invest: id => rpc('fb_invest', { p_token: token, p_member: id }),
+    vote: (nr, vote, tip) => rpc('fb_vote', { p_token: token, p_nr: nr, p_vote: vote, p_tip: tip }),
     stock: id => rpc('fb_stock', { p_token: token, p_member: id }),
     face: id => rpc('fb_face', { p_token: token, p_member: id }),
     picture: data => rpc('fb_picture', { p_token: token, p_data: data }),
@@ -368,8 +370,8 @@ details ul { list-style: disc; padding-left: 20px; }
       ['Wer verläuft sich sogar mit Google Maps?', -1, [1, 5, 3, 2]]
     ];
     const cent = v => Math.round(v * 100) / 100;
-    const people = [['mia', 'Mia'], ['ben', 'Ben'], ['can', 'Can'], ['ich', 'Du']]
-      .map(([id, name]) => ({ id, name, pic: SKETCHES[id] ? id : null, price: 100, money: 1000, invest: null, held: null, history: [100], log: [] }));
+    const people = [['mia', 'Mia', 0.8], ['ben', 'Ben', 0.3], ['can', 'Can', 0.55], ['ich', 'Du', 0.65]] // Zahl: wie oft der Tipp sitzt
+      .map(([id, name, sharp]) => ({ id, name, sharp, pic: SKETCHES[id] ? id : null, price: 100, money: 1000, tip: null, won: null, history: [100], log: [] }));
     const byId = id => people.find(p => p.id === id), me = byId('ich'), own = [];
     let seed = 11, dice = () => (seed = seed * 16807 % 2147483647) / 2147483647; // Vorgeschichte ist immer gleich
     let nr = 0, asked = 0, round = null, last = null, weights = null, clock = new Date();
@@ -379,36 +381,36 @@ details ul { list-style: disc; padding-left: 20px; }
       let r = dice() * w.reduce((a, b) => a + b, 0);
       return people[w.findIndex(v => (r -= v) < 0)].id;
     };
-    const guess = (self, dir) => { // wohin die anderen ihr Geld stecken
-      const others = people.map((p, i) => [p.id, weights[i]]).filter(x => x[0] !== self).sort((a, b) => (b[1] - a[1]) * dir);
-      return others[dice() < 0.7 ? 0 : 1][0];
+    const guess = p => { // wen diese Person vorne sieht
+      const best = people.map((p, i) => [p.id, weights[i]]).sort((a, b) => b[1] - a[1]);
+      return best[dice() < p.sharp ? 0 : 1][0];
     };
     const open = ([question, dir, w], closes) => {
       weights = w;
-      round = { nr: ++nr, question, dir, closes, voted: [], mine: null };
+      round = { nr: ++nr, question, dir, closes, voted: [], mine: null, tip: null };
     };
     const settle = () => {
-      people.forEach(p => { if (p !== me || !round.mine) p.invest = guess(p.id, round.dir); });
-      const picks = people.map(p => p === me && round.mine || draw(p.id)), tally = {}, old = {};
-      picks.forEach(id => { tally[id] = (tally[id] || 0) + 1; });
+      const tally = {};
+      people.forEach(p => { const id = p === me && round.mine || draw(p.id); tally[id] = (tally[id] || 0) + 1; });
+      const max = Math.max(...Object.values(tally));
       people.forEach(p => {
-        const n = tally[p.id] || 0;
-        old[p.id] = p.price;
-        p.price = cent(n ? p.price * (1 + round.dir * 0.2 * n / 4) : p.price + (100 - p.price) * 0.04);
+        const n = tally[p.id] || 0, old = p.price, cash = p.money;
+        p.price = cent(n ? old * (1 + round.dir * 0.2 * n / 4) : old + (100 - old) * 0.04);
         p.history.push(p.price);
-        p.log.unshift({ nr: round.nr, question: round.question, votes: n, voters: 4, missed: false, before: old[p.id], price: p.price });
+        p.log.unshift({ nr: round.nr, question: round.question, votes: n, voters: 4, missed: false, before: old, price: p.price });
+        p.tip = p === me && round.tip || guess(p);
+        p.money = cent(cash * (tally[p.tip] === max ? 1.1 : 0.95));
+        p.won = cent(p.money - cash);
       });
-      const cash = me.money;
-      people.forEach(p => { p.held = p.invest; p.money = cent(p.money * byId(p.invest).price / old[p.invest]); });
-      last = { nr: round.nr, question: round.question, dir: round.dir, tally, voters: 4, missed: [], voted: true, mine: { held: me.held, delta: me.money - cash } };
+      last = { nr: round.nr, question: round.question, dir: round.dir, tally, voters: 4, missed: [], voted: true };
       round = null;
     };
     const at = (hour, days) => { const d = new Date(clock); d.setDate(d.getDate() + days); d.setHours(hour, 0, 0, 0); return d; };
     const day = () => open(own.shift() || NEXT[asked++ % NEXT.length], at(22, 0).toISOString());
     const state = async () => JSON.parse(JSON.stringify({
-      group: { name: 'Probespiel', code: '', mode: 'daily' }, me: 'ich', invest: me.invest, round, last,
+      group: { name: 'Probespiel', code: '', mode: 'daily' }, me: 'ich', round, last,
       now: clock.toISOString(), next: at(8, 1).toISOString(),
-      members: people.map(({ log, invest, ...p }) => ({ ...p, here: true }))
+      members: people.map(({ log, sharp, ...p }) => ({ ...p, here: true }))
     }));
 
     PAST.forEach(q => { open(q, null); settle(); });
@@ -417,13 +419,12 @@ details ul { list-style: disc; padding-left: 20px; }
     day();
     return {
       practice: true, state,
-      async vote(n, vote, invest) {
+      async vote(n, vote, tip) {
         round.mine = vote;
-        me.invest = invest;
+        round.tip = tip;
         round.voted = people.map(p => p.id);
         return state();
       },
-      async invest(id) { me.invest = id; return state(); },
       async stock(id) { return JSON.parse(JSON.stringify(byId(id).log)); },
       async picture(data) { me.pic = data && 'ich-' + Date.now(); return state(); },
       async ask(text, dir) { own.push([text.replace(/\??$/, '?'), dir, [1, 1, 1, 1]]); return state(); },
@@ -440,9 +441,9 @@ details ul { list-style: disc; padding-left: 20px; }
   let S = null;        // letzter Stand der Gruppe
   let here = null;     // { code, token } der offenen Gruppe
   let seen = 0;        // Nummer der letzten Auflösung, die schon angeschaut wurde
-  let view = 'home';   // home, ask, result, stock, money, own, group
+  let view = 'home';   // home, ask, result, stock, own, group
   let person = null;   // wessen Aktie offen ist
-  let picked = null;   // beim Abstimmen: gewählter Name, solange noch das Geld fehlt
+  let picked = null;   // beim Abstimmen: gewählter Name, solange noch der Tipp fehlt
   let tab = 'price';   // Rangliste nach Kurs oder nach Geld
   let climb = false;   // Rangliste einmal von der alten zur neuen Reihenfolge schieben
   let log = null;      // was den Kurs der offenen Aktie bewegt hat
@@ -500,7 +501,14 @@ details ul { list-style: disc; padding-left: 20px; }
   const changePicture = () => pickPicture(setPicture);
 
   const nameOf = id => id === S.me ? 'Du' : (member(id) || { name: 'Jemand' }).name;
-  const take = next => { S = next; offset = Date.parse(next.now) - Date.now(); };
+  const take = next => {
+    S = next;
+    offset = Date.parse(next.now) - Date.now();
+    if (next.version > VERSION && view === 'home' && Date.now() - (store.get('boerse-neu') || 0) > 600000) { // höchstens alle 10 Minuten
+      store.set('boerse-neu', Date.now());
+      location.reload();
+    }
+  };
 
   const left = ts => {
     const min = Math.ceil((Date.parse(ts) - Date.now() - offset) / 60000);
@@ -608,7 +616,7 @@ details ul { list-style: disc; padding-left: 20px; }
     const myName = id => ({ me: true, ...field(id, 'Dein Name und dein Bild', 'Schreib noch deinen Namen rein.', { maxlength: 14, autocapitalize: 'words' }) });
     const box = (...kids) => el('section', { class: 'box' }, kids);
 
-    const pitch = 'Jeden Tag eine Frage über eure Gruppe. Alle stimmen ab, und um 22 Uhr bewegen sich die Kurse.';
+    const pitch = 'Jeden Tag eine Frage über eure Gruppe. Du stimmst ab und tippst, wen die meisten wählen. Um 22 Uhr bewegen sich die Kurse.';
     const example = [
       el('p', { class: 's line' }, 'Wer holt dich nachts um 3 vom Bahnhof ab?'),
       el('p', { class: 'up', style: 'font-weight:650' }, 'Mia schießt hoch: +15,0\u00a0%'),
@@ -696,11 +704,11 @@ details ul { list-style: disc; padding-left: 20px; }
     home() {
       const r = S.round, party = S.group.mode === 'party', me = member(S.me), voted = r && r.mine;
       const idle = !r && S.last && S.members.length > 2; // gerade ist keine Frage offen
-      const question = !(idle && party) && ['card', [S.group, S.members.map(m => [m.id, party && m.here]), !!S.last, r && [r, r.closes && left(r.closes)], idle && left(S.next), me.pic, me.money, S.invest],
+      const question = !(idle && party) && ['card', [S.group, S.members.map(m => [m.id, party && m.here]), !!S.last, r && [r, r.closes && left(r.closes)], idle && left(S.next), me.pic, me.money],
         card, idle ? 'box soon' : voted ? 'box' : 'box hot'];
       const mine = [
         S.last && ['hero', [me, S.last.nr, faceOf(S.me)], hero],
-        S.last && !(voted && S.invest) && ['cash', [me.money, S.invest, S.members.length], cash]
+        S.last && ['cash', [me.money, me.won], cash, 'box soon']
       ];
       return [
         ['top', [S.group.name], homeTop, 'top'],
@@ -713,15 +721,14 @@ details ul { list-style: disc; padding-left: 20px; }
     },
     ask: () => [
       ['top', [], () => picked ? backBar('Zurück', () => { picked = null; render(); }) : backBar(), 'top'],
-      ['ask', [S.round.nr, S.round.mine, S.invest, S.members.map(m => [m.id, m.price])], picked ? askMoney : askName, 'ask']
+      ['ask', [S.round.nr, S.round.mine, S.round.tip, S.members.map(m => m.id), member(S.me).money], picked ? askTip : askName, 'ask']
     ],
     result: () => [['result', [S.last.nr, S.members.map(m => m.id)], result, 'box']],
     stock: () => [
       ['top', [], () => backBar(), 'top'],
-      ['stock', [member(person), S.invest, member(S.me).money, faceOf(S.me)], stock],
+      ['stock', [member(person), faceOf(S.me)], stock],
       ['why', [S.last && S.last.nr, log], why, 'box']
     ],
-    money: () => [['top', [], () => backBar(), 'top'], ['money', [S.invest, S.members.map(m => [m.id, m.price])], money]],
     own: () => [['top', [], () => backBar(), 'top'], ['own', [], ownQuestion, 'box']],
     group: () => [['top', [], () => backBar(), 'top'], ['group', [S.group, faceOf(S.me)], group, 'box']]
   };
@@ -731,6 +738,7 @@ details ul { list-style: disc; padding-left: 20px; }
     if (!S) return;
     if (S.last && S.last.nr > seen && (view === 'home' || view === 'ask')) { view = 'result'; picked = null; say(''); }
     if (view === 'ask' && !S.round || view === 'stock' && !member(person)) { view = 'home'; picked = person = null; }
+    if (picked && !member(picked)) picked = null; // gerade ausgestiegen
 
     const name = [view, person, picked].join('/'), fresh = name !== shown;
     if (fresh) { shown = name; parts = new Map(); app.replaceChildren(); }
@@ -776,10 +784,11 @@ details ul { list-style: disc; padding-left: 20px; }
 
   function cash() {
     const me = member(S.me), sum = el('strong', { class: 'num' }, coins(me.money));
-    if (climb && S.last.mine) roll(sum, me.money - S.last.mine.delta, me.money, coins, 250);
-    return [el('button', { type: 'button', class: 'cash', onclick: () => go('money') },
+    if (climb && me.won) roll(sum, me.money - me.won, me.money, coins, 250);
+    return [
       el('span', {}, el('span', { class: 's' }, 'Dein Geld'), el('br'), sum),
-      el('span', { class: 's' }, S.invest ? 'investiert in ' : 'noch nicht investiert', S.invest && el('strong', { style: 'color:var(--ink);font-size:16px' }, nameOf(S.invest)), ' ›'))];
+      el('span', {}, el('span', { class: 's' }, 'Letzter Tipp'), el('br'), el('strong', { class: 'num ' + shade(me.won) }, me.won ? gain(me.won) : 'keiner'))
+    ];
   }
 
   function card() {
@@ -813,7 +822,7 @@ details ul { list-style: disc; padding-left: 20px; }
       el('p', { class: 'done' }, r.question),
       slip(r),
       party && r.voted.length > 1 && r.voted.length < n && btn('wide', 'Nicht länger warten', () => act(() => api.resolve(r.nr))),
-      btn('wide', 'Stimme oder Geld ändern', () => go('ask'))
+      btn('wide', 'Stimme oder Tipp ändern', () => go('ask'))
     ];
     return [ // im Tagesmodus ist die Frage durch
       el('span', {}, el('span', { class: 's' }, 'Nächste Frage'), el('br'), el('strong', {}, hour(S.next))),
@@ -821,18 +830,19 @@ details ul { list-style: disc; padding-left: 20px; }
     ];
   }
 
-  // Was du gerade laufen hast: deine Stimme, dein Geld und wann das Ergebnis kommt
+  // Was du gerade laufen hast: deine Stimme, dein Tipp und wann das Ergebnis kommt
   function slip(r) {
     const n = S.members.length, party = S.group.mode === 'party', soon = party || r.nr === 1, up = r.dir > 0;
-    const vote = member(r.mine), held = S.invest && member(S.invest), cash = member(S.me).money;
+    const vote = member(r.mine), tip = r.tip && member(r.tip), money = member(S.me).money;
     const line = (pic, title, text) => el('li', {}, pic, el('span', {}, el('strong', {}, title), el('br'), el('span', { class: 's' }, text)));
     const missing = S.members.filter(m => !r.voted.includes(m.id) && (m.here || !party)).map(m => m.name);
     const wait = missing.length ? (missing.length === 1 ? 'Es fehlt noch ' : 'Es fehlen noch ') + names(few(missing)) + '.' : party ? 'Gerade hat sonst keiner die App offen.' : 'Alle haben abgestimmt.';
     const rest = soon ? '' : left(r.closes);
     return el('ul', { class: 'ticket' },
       vote && line(face(vote), 'Deine Stimme: ' + vote.name, 'Das ' + (up ? 'schiebt' : 'drückt') + ' die ' + vote.name + '-Aktie nach ' + (up ? 'oben' : 'unten') + '.'),
-      held && line(face(held), 'Dein Geld: ' + coins(cash) + ' in ' + held.name,
-        'Wenn alle ' + held.name + ' wählen, ' + (up ? 'kriegst du ' : 'verlierst du ') + coins(cash * 0.2 * (n - 1) / n) + (up ? ' dazu.' : '.')),
+      line(tip ? face(tip) : el('span', { class: 'av count' }, '?'),
+        tip ? 'Dein Tipp: Die meisten wählen ' + (tip.id === S.me ? 'dich' : tip.name) : 'Dein Tipp fehlt',
+        tip ? 'Stimmt das, kriegst du ' + coins(money * 0.1) + ' dazu. Sonst verlierst du ' + coins(money * 0.05) + '.' : 'Diese Person ist ausgestiegen. Tipp einfach neu.'),
       line(el('span', { class: 'av count num' }, r.voted.length + '/' + n), soon ? 'Ergebnis, sobald alle dran waren' : 'Ergebnis ' + hour(r.closes),
         (rest && rest[0].toUpperCase() + rest.slice(1).replace(/\.?$/, '. ')) + wait + (soon && r.closes ? ' Spätestens ' + hour(r.closes) + ' ist Schluss.' : '')));
   }
@@ -858,16 +868,16 @@ details ul { list-style: disc; padding-left: 20px; }
     const sorted = worth => [...S.members].sort((a, b) => worth(b) - worth(a) || a.name.localeCompare(b.name));
     const rows = sorted(value);
     const list = el('ul', { class: 'list' }, rows.map(m => {
-      const n = S.last ? S.last.tally[m.id] || 0 : 0, held = m.held && member(m.held);
-      const v = byPrice ? move(m) : held ? move(held) : 0;
-      const sub = !S.last ? '' : byPrice ? (n ? votes(n) : S.last.missed.includes(m.id) ? 'nicht abgestimmt' : 'keine Stimme') : held ? 'war in ' + (m.held === S.me ? 'dich' : held.name) + ' investiert' : '';
+      const n = S.last ? S.last.tally[m.id] || 0 : 0, tip = m.tip && member(m.tip);
+      const v = byPrice ? move(m) : m.won || 0;
+      const sub = !S.last ? '' : byPrice ? (n ? votes(n) : S.last.missed.includes(m.id) ? 'nicht abgestimmt' : 'keine Stimme') : tip ? 'Tipp: ' + (m.tip === S.me ? 'du' : tip.name) : m.won ? '' : 'kein Tipp';
       const sum = el('span', {}, (byPrice ? eur : coins)(value(m)));
       if (climb) roll(sum, before(m), m.price, eur, 250);
       return el('li', {}, el('button', { type: 'button', class: byPrice ? 'row' : 'row short', onclick: () => go('stock', m.id) },
         face(m),
         el('span', {}, el('strong', {}, m.name), m.id === S.me && m.name !== 'Du' && ' (du)', sub && [el('br'), el('span', { class: 's' }, sub)]),
         byPrice && chart(m.history.slice(-10), 52, 28, cls(v)),
-        el('span', { class: 'num' }, sum, S.last && [el('br'), el('span', { class: cls(v) }, pct(v))])));
+        el('span', { class: 'num' }, sum, S.last && [el('br'), byPrice ? el('span', { class: cls(v) }, pct(v)) : el('span', { class: shade(v) }, gain(v))])));
     }));
     if (climb && !calm()) requestAnimationFrame(() => { // Zeilen rutschen von der alten auf die neue Position
       const old = sorted(before), tops = [...list.children].map(li => li.offsetTop);
@@ -879,43 +889,42 @@ details ul { list-style: disc; padding-left: 20px; }
       el('div', { class: 'bar' }, el('h2', {}, 'Rangliste'),
         choice([['price', 'Kurse'], ['money', 'Geld']], tab, t => { tab = t; render(); }, 'tabs')),
       list,
-      el('p', { class: 's gap' }, byPrice ? 'Tipp auf jemanden, dann siehst du, was den Kurs bewegt hat.' : 'Hier zählt, wer am besten investiert.')
+      el('p', { class: 's gap' }, byPrice ? 'Tipp auf jemanden, dann siehst du, was den Kurs bewegt hat.' : 'Hier zählt, wer am besten tippt.')
     ];
   }
 
   const note = () => [el('p', {}, 'Das ist ein Probespiel. Mia, Ben und Can sind erfunden, und du kannst die Zeit vorspulen.'), btn('main', 'Mit echten Freunden spielen', start)];
 
-  // ---------- Abstimmen ----------
+  // ---------- Abstimmen: erst die eigene Stimme, dann der Tipp, wen die meisten wählen ----------
+
+  const people = (list, chosen, pick) => el('div', { class: S.members.length > 7 ? 'who many' : 'who' }, list.map(m =>
+    el('button', { type: 'button', 'aria-pressed': String(chosen === m.id), onclick: () => pick(m.id) }, face(m), nameOf(m.id))));
+  const others = () => S.members.filter(m => m.id !== S.me);
 
   function askName() {
     const r = S.round;
     return [
-      el('p', { class: 's' }, S.group.mode === 'party' ? 'Frage ' + r.nr : 'Frage des Tages'),
+      el('p', { class: 's' }, '1 von 2 · Deine Stimme'),
       heading(r.question),
       arrow(r.dir),
-      el('div', { class: S.members.length > 7 ? 'who many' : 'who' }, S.members.filter(m => m.id !== S.me).map(m =>
-        el('button', { type: 'button', 'aria-pressed': String(r.mine === m.id), onclick: () => { picked = m.id; render(); } }, face(m), m.name))),
+      people(others(), r.mine, id => { picked = id; render(); }),
       el('p', { class: 's' }, 'Keiner sieht, wen du wählst.')
     ];
   }
 
-  // Alle außer dir zum Antippen, mit Kurs. Markiert ist, wo dein Geld gerade ist.
-  const holders = pick => el('ul', { class: 'list' }, S.members.filter(m => m.id !== S.me).sort((a, b) => b.price - a.price).map(m =>
-    el('li', {}, el('button', { type: 'button', class: 'row short', onclick: () => pick(m.id) },
-      face(m),
-      el('span', {}, el('strong', {}, m.name), S.invest === m.id && [el('br'), el('span', { class: 's' }, 'Hier ist dein Geld gerade')]),
-      el('span', { class: 'num' }, eur(m.price), S.last && [el('br'), el('span', { class: cls(move(m)) }, pct(move(m)))])))));
-
-  function askMoney() {
-    const r = S.round;
+  function askTip() {
+    const r = S.round, money = member(S.me).money;
+    const stake = (text, look, v) => el('p', {}, el('span', { class: 's' }, text), el('br'), el('strong', { class: 'num ' + look }, gain(v)));
     return [
-      el('p', { class: 's' }, 'Deine Stimme: ' + nameOf(picked)),
-      heading('In wen investierst du deine ' + coins(member(S.me).money) + '?'),
-      el('p', { class: 'gap' }, r.dir > 0 ? 'Wer heute Stimmen kriegt, steigt, und dein Geld steigt mit.' : 'Wer heute Stimmen kriegt, fällt. Investier also in jemanden, den keiner wählt.'),
-      holders(async id => {
+      el('p', { class: 's' }, '2 von 2 · Du wählst ' + member(picked).name),
+      heading('Und wen wählen die meisten?'),
+      el('p', { class: 's' }, r.question),
+      el('div', { class: 'stake' }, stake('Richtig getippt', 'up', money * 0.1), stake('Daneben', 'down', money * -0.05)),
+      people([...others(), member(S.me)], r.tip, async id => {
         const vote = picked;
         await act(() => api.vote(r.nr, vote, id), () => { if (pushed) { pushed = false; history.back(); } view = 'home'; picked = null; });
-      })
+      }),
+      el('p', { class: 's' }, 'Deine Stimme bleibt geheim. Deinen Tipp sehen nach dem Ergebnis alle.')
     ];
   }
 
@@ -933,7 +942,7 @@ details ul { list-style: disc; padding-left: 20px; }
     const tied = star || top.length > 4 ? [] : top.map(member);
     const price = star && el('strong', { class: 'num' }, eur(star.price));
     if (star) roll(price, before(star), star.price, eur, star.history.length > 2 ? 650 : 150);
-    const mine = r.mine;
+    const me = member(S.me), tip = me.tip && member(me.tip);
     return [
       el('p', { class: 's' }, r.question),
       heading(head, star && look + ' late'),
@@ -946,9 +955,9 @@ details ul { list-style: disc; padding-left: 20px; }
         face(member(id)), el('span', {}, nameOf(id)),
         el('i', { class: look, style: 'width:' + Math.round(n / r.voters * 100) + '%' }),
         el('span', { class: 'num' }, votes(n))))),
-      mine && mine.held && el('div', { class: 'sum' }, member(mine.held) && face(member(mine.held)),
-        el('span', { class: 'grow' }, 'Dein Geld war in ' + nameOf(mine.held), el('br'), el('span', { class: 's' }, 'Jetzt hast du ' + coins(member(S.me).money))),
-        el('strong', { class: 'num ' + (mine.delta <= -0.5 ? 'down' : mine.delta >= 0.5 ? 'up' : 'flat') }, gain(mine.delta))),
+      tip && el('div', { class: 'sum' }, face(tip),
+        el('span', { class: 'grow' }, 'Dein Tipp: ' + nameOf(tip.id), el('br'), el('span', { class: 's' }, (me.won > 0 ? 'Richtig! ' : 'Daneben. ') + 'Jetzt hast du ' + coins(me.money))),
+        el('strong', { class: 'num ' + shade(me.won) }, gain(me.won))),
       !r.voted && el('p', { class: 'gap' }, 'Du hast nicht abgestimmt.' + (r.missed.includes(S.me) ? ' Das kostet deine Aktie 3\u00a0%.' : '')),
       missed.length > 0 && el('p', { class: 's gap' }, names(few(missed)) + (missed.length === 1 ? ' hat' : ' haben') + ' nicht abgestimmt: −3\u00a0%.'),
       btn('main', 'Zur Übersicht', () => go('home'))
@@ -963,10 +972,7 @@ details ul { list-style: disc; padding-left: 20px; }
       el('div', { class: 'head' }, m.id === S.me ? camera() : face(m), heading(m.id === S.me ? 'Deine Aktie' : m.name)),
       el('p', { class: 'price num' }, eur(m.price)),
       el('p', { class: 'num ' + cls(v) }, since(v)),
-      chart(m.history, 340, 200, cls(v) + ' tall', 'Kursverlauf, jetzt ' + eur(m.price)),
-      m.id !== S.me && (S.invest === m.id
-        ? el('p', { class: 'gap' }, 'Hier ist dein Geld gerade: ', el('strong', { class: 'num' }, coins(member(S.me).money)))
-        : btn('main', 'In ' + m.name + ' investieren', () => put(m.id)))
+      chart(m.history, 340, 200, cls(v) + ' tall', 'Kursverlauf, jetzt ' + eur(m.price))
     ];
   }
 
@@ -986,16 +992,6 @@ details ul { list-style: disc; padding-left: 20px; }
         el('strong', { class: 'num ' + cls(v) }, pct(v)));
     })) : el('p', { class: 's gap' }, 'Noch keine einzige Stimme. Ohne Stimmen wandert der Kurs langsam Richtung 100\u00a0€.')];
   }
-
-  async function put(id) {
-    if (await act(() => api.invest(id), () => { if (view === 'money') go('home'); })) say('Dein Geld ist jetzt in ' + nameOf(id) + ' investiert.');
-  }
-
-  const money = () => [
-    heading('In wen investierst du deine ' + coins(member(S.me).money) + '?'),
-    el('p', { class: 'gap' }, 'Steigt die Aktie, steigt dein Geld mit. Du kannst jederzeit wechseln, gerechnet wird bei der nächsten Auflösung.'),
-    holders(put)
-  ];
 
   // ---------- Eigene Frage und Gruppe ----------
 
@@ -1035,12 +1031,13 @@ details ul { list-style: disc; padding-left: 20px; }
       faces[S.me] && btn('wide', 'Profilbild löschen', () => setPicture(null)),
       el('div', { class: 'line' },
         el('details', {}, el('summary', {}, 'Regeln'), el('ul', {}, [
-          'Alle Stimmen zusammen bewegen 20\u00a0%. Hast du die Hälfte der Stimmen, sind das 10\u00a0%.',
+          'Jede Frage hat zwei Schritte: Du wählst jemanden, und du tippst, wen die meisten wählen.',
+          'Die Stimmen bewegen die Kurse, alle zusammen um 20\u00a0%. Hast du die Hälfte der Stimmen, sind das 10\u00a0%.',
+          'Richtig getippt: Dein Geld wächst um 10\u00a0%. Daneben: 5\u00a0% weg. Bei Gleichstand zählen alle, die vorne liegen.',
           'Wer keine Stimme kriegt, wandert langsam zurück Richtung 100\u00a0€.',
-          'Dein ganzes Geld ist immer in eine Person investiert. Steigt die Aktie um 10\u00a0%, wird auch dein Geld 10\u00a0% mehr.',
-          'Bei einer Frage am Tag kostet Nichtwählen 3\u00a0%. Das trifft auch alle, die in dich investiert haben.',
-          'Für dich selbst kannst du nicht stimmen.',
-          'Keiner sieht, wer wen gewählt hat.'
+          'Bei einer Frage am Tag kostet Nichtwählen deine Aktie 3\u00a0%.',
+          'Für dich selbst kannst du nicht stimmen. Auf dich tippen darfst du.',
+          'Keiner sieht, wer wen gewählt hat. Nur die Tipps stehen danach in der Rangliste.'
         ].map(t => el('li', {}, t)))),
         !standalone && el('details', { ontoggle: e => setUrl(e.target.open ? '#t=' + here.code + '-' + here.token : '') },
           el('summary', {}, 'Als App aufs Handy'),
