@@ -80,40 +80,58 @@ details ul { list-style: disc; padding-left: 20px; }
 
 .price { font-size: 44px; line-height: 1.1; font-weight: 750; letter-spacing: -0.02em; }
 .big { position: relative; height: 104px; margin: 10px 0 0; }
-.tall { height: 180px; }
+.tall { height: 200px; }
+.mini { height: 124px; }
 .big svg { display: block; width: 100%; height: 100%; }
 .big i { position: absolute; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: currentColor; }
 .big i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: currentColor; }
+.big .rider { position: absolute; --s: 50px; margin: calc(var(--s) / -2); border: 3px solid var(--up); box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35); }
+.big.down .rider { border-color: var(--down); }
+.big.mini .rider { --s: 38px; }
 
 .cash { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 60px; text-align: left; border-color: var(--line); border-radius: 16px; padding: 10px 16px; line-height: 1.35; }
 .soon { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; line-height: 1.35; }
 .cash strong, .soon strong { font-size: 18px; }
-.done { font-weight: 650; font-size: 17px; line-height: 1.35; margin: 2px 0 6px; }
-.done + div { display: flex; align-items: center; justify-content: space-between; gap: 12px; line-height: 1.4; }
-.done + div button { flex: none; min-height: 44px; font-size: 15px; }
+.done { font-weight: 700; font-size: 19px; line-height: 1.3; margin-top: 4px; overflow-wrap: anywhere; }
 .dock { position: sticky; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 10px 10px 16px; line-height: 1.35; background: var(--card); border: 1px solid var(--strong); border-radius: 18px; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.3); }
 .dock .main { width: auto; margin: 0; flex: none; }
 .cash span, .sum span { min-width: 0; overflow-wrap: anywhere; }
 .cash span:first-child { flex: none; }
 .cash span:last-child { text-align: right; }
 
-.av { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: var(--c); color: #161615; flex: none; }
+.av { --s: 40px; width: var(--s); height: var(--s); border-radius: 50%; overflow: hidden; display: grid; place-items: center; font-weight: 700; font-size: calc(var(--s) * 0.42); line-height: 1; background: var(--c); color: #161615; flex: none; }
+.av img, .cam img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cam { --s: 68px; width: var(--s); height: var(--s); min-height: 0; padding: 0; flex: none; border: 2px dashed var(--strong); border-radius: 50%; overflow: hidden; background: none; font-size: 14px; font-weight: 650; }
+.cam.has { border: 0; }
+.cam .av { --s: 68px; }
+.me { display: flex; align-items: center; gap: 14px; line-height: 1.35; }
+.me > div { min-width: 0; }
+.name { display: flex; align-items: center; gap: 10px; }
+.name .cam { --s: 56px; }
 .who { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 14px; }
-.who button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 124px; font-size: 18px; font-weight: 650; min-width: 0; }
+.who button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 148px; font-size: 18px; font-weight: 650; min-width: 0; }
 .who button:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.who .av { width: 52px; height: 52px; font-size: 22px; }
-.who.many button { flex-direction: row; justify-content: flex-start; min-height: 64px; font-size: 16px; text-align: left; }
-.who.many .av { width: 38px; height: 38px; font-size: 16px; }
+.who .av { --s: 76px; }
+.who.many button { flex-direction: row; justify-content: flex-start; min-height: 68px; font-size: 16px; text-align: left; }
+.who.many .av { --s: 44px; }
 .ask h1 { font-size: 30px; margin: 2px 0 4px; }
-.head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.head { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.head .av { --s: 68px; }
+
+.ticket { margin-top: 6px; }
+.ticket li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 12px; align-items: center; padding: 11px 0; line-height: 1.35; overflow-wrap: anywhere; }
+.ticket li + li { border-top: 1px solid var(--line); }
+.ticket .av { --s: 46px; }
+.ticket .count { background: none; color: var(--ink); border: 2px solid var(--strong); font-size: 15px; }
+.in { font-size: 14px; font-weight: 650; white-space: nowrap; }
 
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .tabs { display: flex; gap: 4px; padding: 3px; border-radius: 12px; background: var(--page); }
 .tabs button { min-height: 38px; padding: 4px 12px; border: 0; border-radius: 9px; background: none; font-size: 14px; font-weight: 650; }
 .tabs button[aria-pressed="true"] { background: var(--ink); }
 .list { margin-top: 6px; }
-.row { display: grid; grid-template-columns: 38px minmax(0, 1fr) 52px auto; gap: 10px; align-items: center; width: 100%; min-height: 62px; padding: 8px 0; border: 0; border-radius: 0; background: none; text-align: left; line-height: 1.35; }
-.row.short { grid-template-columns: 38px minmax(0, 1fr) auto; }
+.row { display: grid; grid-template-columns: 40px minmax(0, 1fr) 52px auto; gap: 10px; align-items: center; width: 100%; min-height: 62px; padding: 8px 0; border: 0; border-radius: 0; background: none; text-align: left; line-height: 1.35; }
+.row.short { grid-template-columns: 40px minmax(0, 1fr) auto; }
 .list li + li .row, .why li + li { border-top: 1px solid var(--line); }
 .row > span:last-child { text-align: right; font-size: 15px; }
 .row svg { width: 52px; height: 28px; }
@@ -122,17 +140,24 @@ details ul { list-style: disc; padding-left: 20px; }
 .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; line-height: 1.35; }
 .duo > div { min-width: 0; overflow-wrap: anywhere; }
 .tally { margin-top: 14px; }
-.tally li { display: grid; grid-template-columns: minmax(72px, 0.8fr) minmax(0, 1fr) 80px; gap: 10px; align-items: center; font-size: 15px; padding: 4px 0; overflow-wrap: anywhere; }
+.tally li { display: grid; grid-template-columns: 30px minmax(60px, 0.8fr) minmax(0, 1fr) 76px; gap: 10px; align-items: center; font-size: 15px; padding: 5px 0; overflow-wrap: anywhere; }
 .tally i { display: block; height: 10px; border-radius: 5px; background: currentColor; }
 .tally span:last-child { text-align: right; }
+.tally .av { --s: 30px; }
 .sum { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--page); line-height: 1.35; }
 .sum strong { font-size: 20px; white-space: nowrap; }
+.sum .grow { flex: 1; }
 
 #say { position: fixed; z-index: 1; left: 12px; right: 12px; top: calc(10px + env(safe-area-inset-top)); margin: 0 auto; max-width: 420px; padding: 12px 16px; border-radius: 12px; background: var(--ink); color: var(--on-ink); font-size: 15px; text-align: center; box-shadow: 0 0 0 1px var(--page); }
 #say:empty { display: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .big svg { animation: zeichnen 0.9s ease-out; }
+  .ride svg { animation: none; }
+  .late { animation: da 0.35s 1.1s backwards; }
+  .fresh .ticket li { animation: rein 0.3s backwards; }
+  .fresh .ticket li:nth-child(2) { animation-delay: 0.15s; }
+  .fresh .ticket li:nth-child(3) { animation-delay: 0.3s; }
   .big i { animation: da 0.3s 0.75s backwards; }
   .big i::after { animation: puls 2s 1s infinite; }
   .fresh { animation: rein 0.22s ease-out; }
@@ -216,12 +241,13 @@ details ul { list-style: disc; padding-left: 20px; }
     return [1, 2, 3, 4, 5].map(k => a + (b - a) * k / 6 + Math.sin(a * 7 + b * 13 + i * 31 + k * 97) * size).concat(b);
   });
 
-  // Mit Beschriftung: großer Graph mit Fläche und Punkt am Ende. Ohne: kleiner Graph für die Liste.
-  function chart(h, w, t, look, label) {
+  // Mit Beschriftung: großer Graph mit Fläche und Punkt am Ende. Mit rider fährt statt dem Punkt ein Gesicht mit. Ohne alles: kleiner Graph für die Liste.
+  function chart(h, w, t, look, label, rider) {
     h = jagged(h.length < 2 ? [h[0], h[0]] : h);
     const mid = (Math.max(...h) + Math.min(...h)) / 2, span = Math.max(Math.max(...h) - Math.min(...h), mid * 0.08);
-    const y = v => t / 2 - (v - mid) / span * (t - 12), end = label ? w - 9 : w;
-    const d = h.map((v, i) => (i ? 'L' : 'M') + (i / (h.length - 1) * end).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+    const end = rider ? w - 26 : label ? w - 9 : w, edge = rider ? 60 : 12;
+    const ys = h.map(v => t / 2 - (v - mid) / span * (t - edge));
+    const d = ys.map((y, i) => (i ? 'L' : 'M') + (i / (h.length - 1) * end).toFixed(1) + ' ' + y.toFixed(1)).join('');
     const make = (tag, props) => {
       const n = document.createElementNS('http://www.w3.org/2000/svg', tag);
       for (const [k, v] of Object.entries(props)) n.setAttribute(k, v);
@@ -236,8 +262,30 @@ details ul { list-style: disc; padding-left: 20px; }
       return svg;
     }
     svg.append(make('path', { d: d + `L${end} ${t}L0 ${t}Z`, fill: 'currentColor', opacity: 0.12 }), line);
-    return el('div', { class: 'big ' + look, role: 'img', 'aria-label': label }, svg,
-      el('i', { style: `left:${end / w * 100}%;top:${y(lastOf(h)) / t * 100}%` }));
+    const tip = rider || el('i');
+    tip.style.left = end / w * 100 + '%';
+    tip.style.top = lastOf(ys) / t * 100 + '%';
+    if (rider) {
+      rider.classList.add('rider');
+      if (!calm()) ride(svg, tip, ys, end / w, t);
+    }
+    return el('div', { class: 'big ' + look + (rider ? ' ride' : ''), role: 'img', 'aria-label': label }, svg, tip);
+  }
+
+  // Das Gesicht fährt auf der Linie mit: schnell durch die alten Kurse, dann in Ruhe der letzte Sprung.
+  function ride(svg, tip, ys, end, t) {
+    const n = ys.length - 1, old = n - 6, quick = old > 0 ? 500 : 0, all = quick + 1000, begin = performance.now() + 150;
+    const place = ms => {
+      const p = ms >= all ? n : ms < quick ? old * ms / quick : old + 6 * (ms - quick) / 1000;
+      const i = Math.min(n - 1, Math.floor(p)), x = p / n * end * 100;
+      tip.style.left = x + '%';
+      tip.style.top = (ys[i] + (ys[i + 1] - ys[i]) * (p - i)) / t * 100 + '%';
+      svg.style.clipPath = p < n ? `inset(0 ${100 - x}% 0 0)` : '';
+    };
+    const step = now => { const ms = Math.max(0, now - begin); place(ms); if (ms < all) requestAnimationFrame(step); };
+    place(0);
+    requestAnimationFrame(step);
+    setTimeout(() => place(all), all + 400);
   }
 
   // Eine Reihe Knöpfe, von denen genau einer gewählt ist.
@@ -273,6 +321,8 @@ details ul { list-style: disc; padding-left: 20px; }
     vote: (nr, vote, invest) => rpc('fb_vote', { p_token: token, p_nr: nr, p_vote: vote, p_invest: invest }),
     invest: id => rpc('fb_invest', { p_token: token, p_member: id }),
     stock: id => rpc('fb_stock', { p_token: token, p_member: id }),
+    face: id => rpc('fb_face', { p_token: token, p_member: id }),
+    picture: data => rpc('fb_picture', { p_token: token, p_data: data }),
     next: after => rpc('fb_next', { p_token: token, p_after: after }),
     resolve: nr => rpc('fb_resolve', { p_token: token, p_nr: nr }),
     ask: (text, dir) => rpc('fb_ask', { p_token: token, p_text: text, p_dir: dir }),
@@ -281,6 +331,19 @@ details ul { list-style: disc; padding-left: 20px; }
   });
 
   // ---------- Probespiel gegen drei erfundene Leute, läuft nur auf diesem Handy ----------
+
+  // Ihre Gesichter sind selbst gezeichnet: Hintergrund, Haut, Oberteil, Haare hinten, Haare vorn
+  const SKETCHES = Object.fromEntries([
+    ['mia', '#f5b84c', '#f1c7a5', '#c2413b', '<path d="M22 46c0-20 11-32 26-32s26 12 26 32v26c0 7-10 7-10 0H32c0 7-10 7-10 0z" fill="#5b3420"/>',
+      '<path d="M28 43c-1-17 9-25 20-25s21 8 20 25c-9-1-15-6-18-13-4 8-12 12-22 13z" fill="#5b3420"/>'],
+    ['ben', '#7ab0ff', '#f3cfb0', '#22324d', '',
+      '<path d="M28 41c-4-17 6-26 20-26s24 9 20 26c-2-6-5-10-9-11-8 4-17 3-23 1-4 1-7 5-8 10z" fill="#d9a441"/>'],
+    ['can', '#c79bff', '#c98f65', '#f4f2ec', '',
+      '<path d="M28 42c-5-19 7-28 21-27 13 0 23 9 19 27-2-6-4-10-6-11-10 2-20 2-28-1-3 3-5 7-6 12z" fill="#1d1714"/><g fill="none" stroke="#1d1714" stroke-width="2.2"><circle cx="40.5" cy="44" r="6.6"/><circle cx="55.5" cy="44" r="6.6"/><path d="M47 44h2"/></g>']
+  ].map(([id, back, skin, top, behind, front]) => [id, 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">' +
+    `<rect width="96" height="96" fill="${back}"/>${behind}<path d="M10 98c2-20 18-28 38-28s36 8 38 28z" fill="${top}"/><path d="M40 56h16v15a8 8 0 0 1-16 0z" fill="${skin}"/>` +
+    `<ellipse cx="48" cy="43" rx="19" ry="21" fill="${skin}"/><g fill="#1d1d1b"><circle cx="41" cy="44" r="2.4"/><circle cx="55" cy="44" r="2.4"/></g>` +
+    `<path d="M41 53q7 6 14 0" fill="none" stroke="#1d1d1b" stroke-width="2.4" stroke-linecap="round"/>${front}</svg>`)]));
 
   function practice() {
     const PAST = [ // Vorgeschichte, damit die Kurse schon leben. Frage, Richtung, wie gern Mia, Ben, Can und du gewählt werden
@@ -306,7 +369,7 @@ details ul { list-style: disc; padding-left: 20px; }
     ];
     const cent = v => Math.round(v * 100) / 100;
     const people = [['mia', 'Mia'], ['ben', 'Ben'], ['can', 'Can'], ['ich', 'Du']]
-      .map(([id, name]) => ({ id, name, price: 100, money: 1000, invest: null, held: null, history: [100], log: [] }));
+      .map(([id, name]) => ({ id, name, pic: SKETCHES[id] ? id : null, price: 100, money: 1000, invest: null, held: null, history: [100], log: [] }));
     const byId = id => people.find(p => p.id === id), me = byId('ich'), own = [];
     let seed = 11, dice = () => (seed = seed * 16807 % 2147483647) / 2147483647; // Vorgeschichte ist immer gleich
     let nr = 0, asked = 0, round = null, last = null, weights = null, clock = new Date();
@@ -345,7 +408,7 @@ details ul { list-style: disc; padding-left: 20px; }
     const state = async () => JSON.parse(JSON.stringify({
       group: { name: 'Probespiel', code: '', mode: 'daily' }, me: 'ich', invest: me.invest, round, last,
       now: clock.toISOString(), next: at(8, 1).toISOString(),
-      members: people.map(({ id, name, price, money, held, history }) => ({ id, name, price, money, held, history, here: true }))
+      members: people.map(({ log, invest, ...p }) => ({ ...p, here: true }))
     }));
 
     PAST.forEach(q => { open(q, null); settle(); });
@@ -362,6 +425,7 @@ details ul { list-style: disc; padding-left: 20px; }
       },
       async invest(id) { me.invest = id; return state(); },
       async stock(id) { return JSON.parse(JSON.stringify(byId(id).log)); },
+      async picture(data) { me.pic = data && 'ich-' + Date.now(); return state(); },
       async ask(text, dir) { own.push([text.replace(/\??$/, '?'), dir, [1, 1, 1, 1]]); return state(); },
       async skip() { // vorspulen: erst auf 22 Uhr, dann auf den nächsten Morgen
         if (round) { clock = at(22, 0); settle(); } else { clock = at(8, 1); day(); }
@@ -388,6 +452,53 @@ details ul { list-style: disc; padding-left: 20px; }
   let timer = 0, ticket = 0;
 
   const member = id => S.members.find(m => m.id === id);
+  // Der Stand enthält nur die Kennung eines Bilds. Das Bild selbst wird einmal geladen und dann auf dem Handy gemerkt.
+  let faces = {}; // Person -> [Kennung, Bild]
+  const loading = new Set();
+  const faceOf = id => faces[id] ? faces[id][0] : null;
+  const keepFaces = () => { if (here) store.set('boerse-bilder-' + here.code, Object.fromEntries(Object.entries(faces).filter(([id]) => member(id)))); };
+  function loadFaces() {
+    for (const { id, pic } of S.members) {
+      if (faceOf(id) === (pic || null) || loading.has(pic)) continue;
+      if (!pic) { delete faces[id]; repaint(id); continue; }
+      const from = api;
+      loading.add(pic);
+      from.face(id).then(data => { if (data && api === from && S) { faces[id] = [pic, data]; repaint(id); } }, () => {}).finally(() => loading.delete(pic));
+    }
+  }
+  function repaint(id) {
+    keepFaces();
+    app.querySelectorAll('.av[data-id="' + id + '"]').forEach(n => dress(n, member(id)));
+    if (id === S.me) render();
+  }
+
+  // Bild aussuchen, quadratisch zuschneiden und klein rechnen. Das Original verlässt das Handy nicht.
+  function pickPicture(done) {
+    const old = document.getElementById('bild');
+    if (old) old.remove();
+    const input = el('input', { id: 'bild', type: 'file', accept: 'image/*', style: 'display:none' });
+    input.onchange = async () => {
+      if (!input.files[0]) return;
+      try { done(await shrink(input.files[0])); } catch { say('Das Bild konnte ich nicht lesen. Nimm ein anderes.'); }
+    };
+    document.body.append(input);
+    input.click();
+  }
+  async function shrink(file) {
+    const url = URL.createObjectURL(file), img = new Image();
+    try {
+      await new Promise((ok, no) => { img.onload = ok; img.onerror = no; img.src = url; });
+      const w = img.naturalWidth, h = img.naturalHeight, side = Math.min(w, h), c = el('canvas', { width: 200, height: 200 }), pen = c.getContext('2d');
+      pen.fillStyle = '#fff';
+      pen.fillRect(0, 0, 200, 200);
+      pen.drawImage(img, (w - side) / 2, (h - side) * 0.35, side, side, 0, 0, 200, 200); // im Hochformat sitzt das Gesicht eher oben
+      for (const q of [0.82, 0.6, 0.4]) { const data = c.toDataURL('image/jpeg', q); if (data.length < 38000) return data; }
+      throw new Error('zu groß');
+    } finally { URL.revokeObjectURL(url); }
+  }
+  const setPicture = data => act(() => api.picture(data), () => { const pic = member(S.me).pic; if (pic) faces[S.me] = [pic, data]; else delete faces[S.me]; repaint(S.me); });
+  const changePicture = () => pickPicture(setPicture);
+
   const nameOf = id => id === S.me ? 'Du' : (member(id) || { name: 'Jemand' }).name;
   const take = next => { S = next; offset = Date.parse(next.now) - Date.now(); };
 
@@ -458,11 +569,23 @@ details ul { list-style: disc; padding-left: 20px; }
   function start() {
     clearTimeout(timer);
     api = S = here = null;
+    faces = {};
     shown = '';
     const code = (new URLSearchParams(location.search).get('g') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
 
+    let photo = null;
+    const cams = [];
+    const cam = () => {
+      cams.push(el('button', {
+        type: 'button', class: 'cam', 'aria-label': 'Profilbild aussuchen',
+        onclick: () => pickPicture(data => { photo = data; cams.forEach(c => { c.classList.add('has'); c.replaceChildren(el('img', { src: data, alt: '' })); }); })
+      }, 'Foto'));
+      return lastOf(cams);
+    };
+
     const form = (button, fields, send) => {
       const err = el('p', { class: 'err', 'aria-live': 'polite' });
+      let sending = false;
       return el('form', {
         novalidate: true,
         onsubmit: async e => {
@@ -471,19 +594,25 @@ details ul { list-style: disc; padding-left: 20px; }
           const empty = fields.findIndex((f, i) => !values[i]);
           if (empty >= 0) { err.textContent = fields[empty].missing; fields[empty].input.focus(); return; }
           err.textContent = '';
-          try { const s = await send(...values); enter(s.code, s.token); } catch (x) { err.textContent = x.message || 'Das hat nicht geklappt.'; }
+          if (sending) return;
+          sending = true;
+          try {
+            const s = await send(...values);
+            if (photo) await rpc('fb_picture', { p_token: s.token, p_data: photo }).catch(() => say('Dein Bild kam nicht an. Tipp in der Gruppe nochmal auf den Kreis.'));
+            enter(s.code, s.token);
+          } catch (x) { err.textContent = x.message || 'Das hat nicht geklappt.'; } finally { sending = false; }
         }
-      }, fields.map(f => [el('label', { for: f.input.id }, f.label), f.input]), err, el('button', { class: 'main' }, button));
+      }, fields.map(f => [el('label', { for: f.input.id }, f.label), f.me ? el('div', { class: 'name' }, cam(), f.input) : f.input]), err, el('button', { class: 'main' }, button));
     };
     const field = (id, label, missing, props) => ({ label, missing, input: el('input', { id, type: 'text', autocomplete: 'off', ...props }) });
-    const myName = id => field(id, 'Dein Name', 'Schreib noch deinen Namen rein.', { maxlength: 14, autocapitalize: 'words' });
+    const myName = id => ({ me: true, ...field(id, 'Dein Name und dein Bild', 'Schreib noch deinen Namen rein.', { maxlength: 14, autocapitalize: 'words' }) });
     const box = (...kids) => el('section', { class: 'box' }, kids);
 
     const pitch = 'Jeden Tag eine Frage über eure Gruppe. Alle stimmen ab, und um 22 Uhr bewegen sich die Kurse.';
     const example = [
       el('p', { class: 's line' }, 'Wer holt dich nachts um 3 vom Bahnhof ab?'),
       el('p', { class: 'up', style: 'font-weight:650' }, 'Mia schießt hoch: +15,0\u00a0%'),
-      chart([100, 104, 101, 99, 105, 111, 108, 112, 128.8], 340, 104, 'up', 'Beispiel: Der Kurs von Mia steigt auf 128,80 €'),
+      chart([100, 104, 101, 99, 105, 111, 108, 112, 128.8], 340, 200, 'up tall', 'Beispiel: Der Kurs von Mia steigt auf 128,80 €', el('span', { class: 'av' }, el('img', { src: SKETCHES.mia, alt: '' }))),
       btn('wide gap', 'Allein ausprobieren', tryOut)
     ];
 
@@ -511,6 +640,7 @@ details ul { list-style: disc; padding-left: 20px; }
     api = remote(token);
     view = 'home';
     seen = store.get('boerse-gesehen-' + code);
+    faces = store.get('boerse-bilder-' + code) || {};
     setUrl('');
     try {
       take(await api.state());
@@ -535,6 +665,7 @@ details ul { list-style: disc; padding-left: 20px; }
     clearTimeout(timer);
     api = practice();
     here = null;
+    faces = Object.fromEntries(Object.entries(SKETCHES).map(([id, data]) => [id, [id, data]]));
     view = 'home';
     take(await api.state());
     seen = S.last.nr;
@@ -563,17 +694,21 @@ details ul { list-style: disc; padding-left: 20px; }
   // Welche Teile eine Ansicht hat: Name, wovon der Inhalt abhängt, Inhalt, Aussehen
   const SCREENS = {
     home() {
-      const r = S.round, party = S.group.mode === 'party';
+      const r = S.round, party = S.group.mode === 'party', me = member(S.me), voted = r && r.mine;
       const idle = !r && S.last && S.members.length > 2; // gerade ist keine Frage offen
+      const question = !(idle && party) && ['card', [S.group, S.members.map(m => [m.id, party && m.here]), !!S.last, r && [r, r.closes && left(r.closes)], idle && left(S.next), me.pic, me.money, S.invest],
+        card, idle ? 'box soon' : voted ? 'box' : 'box hot'];
+      const mine = [
+        S.last && ['hero', [me, S.last.nr, faceOf(S.me)], hero],
+        S.last && !(voted && S.invest) && ['cash', [me.money, S.invest, S.members.length], cash]
+      ];
       return [
         ['top', [S.group.name], homeTop, 'top'],
-        S.last && ['hero', [member(S.me), S.last.nr], hero],
-        S.last && ['cash', [member(S.me).money, S.invest, S.members.length], cash],
-        !(idle && party) && ['card', [S.group, S.members.map(m => [m.id, party && m.here]), !!S.last, r && [r, r.closes && left(r.closes)], idle && left(S.next)], card, idle ? 'box soon' : r && r.mine ? 'box' : 'box hot'],
+        ...(idle ? [...mine, question] : [question, ...mine]), // eine offene Frage steht immer ganz oben
         ['market', [tab, S.last && S.last.nr, S.members.map(m => [m.id, m.name, m.price, m.money])], market, 'box'],
-        (S.last || r && r.mine) && ['more', [!!S.last], more, 'pair'],
+        (S.last || voted) && ['more', [!!S.last], more, 'pair'],
         api.practice && ['note', [], note, 'box'],
-        (idle ? party || api.practice : api.practice && r.mine) && ['dock', [party, r && r.nr, api.practice && S.now], dock, 'dock']
+        (idle ? party || api.practice : api.practice && voted) && ['dock', [party, r && r.nr, api.practice && S.now], dock, 'dock']
       ];
     },
     ask: () => [
@@ -583,12 +718,12 @@ details ul { list-style: disc; padding-left: 20px; }
     result: () => [['result', [S.last.nr, S.members.map(m => m.id)], result, 'box']],
     stock: () => [
       ['top', [], () => backBar(), 'top'],
-      ['stock', [member(person), S.invest, member(S.me).money], stock],
+      ['stock', [member(person), S.invest, member(S.me).money, faceOf(S.me)], stock],
       ['why', [S.last && S.last.nr, log], why, 'box']
     ],
     money: () => [['top', [], () => backBar(), 'top'], ['money', [S.invest, S.members.map(m => [m.id, m.price])], money]],
     own: () => [['top', [], () => backBar(), 'top'], ['own', [], ownQuestion, 'box']],
-    group: () => [['top', [], () => backBar(), 'top'], ['group', [S.group], group, 'box']]
+    group: () => [['top', [], () => backBar(), 'top'], ['group', [S.group, faceOf(S.me)], group, 'box']]
   };
 
   let shown = '', parts = new Map();
@@ -610,6 +745,7 @@ details ul { list-style: disc; padding-left: 20px; }
       if (p.key !== key) { p.key = key; p.node.replaceChildren(...build().flat(2).filter(Boolean)); }
     });
     climb = false;
+    loadFaces();
     if (fresh) {
       scrollTo(0, 0);
       const h = app.querySelector('h1');
@@ -619,7 +755,9 @@ details ul { list-style: disc; padding-left: 20px; }
 
   const heading = (text, look) => el('h1', { tabindex: '-1', class: look || null }, text);
   const backBar = (text, onclick) => [btn('back', '‹ ' + (text || 'Übersicht'), onclick || (() => go('home')))];
-  const face = m => el('span', { class: 'av', 'aria-hidden': 'true', style: '--c:' + ['#f5b84c', '#7ab0ff', '#c79bff', '#ff9bb8', '#5fd4c8', '#ffa56b', '#b4c0d3', '#e3d56d'][S.members.findIndex(x => x.id === m.id) % 8] }, [...m.name.trim()][0].toUpperCase());
+  const dress = (node, m) => { node.replaceChildren(faces[m.id] ? el('img', { src: faces[m.id][1], alt: '' }) : [...m.name.trim()][0].toUpperCase()); return node; };
+  const face = m => dress(el('span', { class: 'av', 'aria-hidden': 'true', 'data-id': m.id, style: '--c:' + ['#f5b84c', '#7ab0ff', '#c79bff', '#ff9bb8', '#5fd4c8', '#ffa56b', '#b4c0d3', '#e3d56d'][S.members.findIndex(x => x.id === m.id) % 8] }), m);
+  const camera = () => el('button', { type: 'button', class: faces[S.me] ? 'cam has' : 'cam', 'aria-label': faces[S.me] ? 'Profilbild ändern' : 'Profilbild aussuchen', onclick: changePicture }, faces[S.me] ? face(member(S.me)) : 'Foto');
   const arrow = dir => el('p', { class: 'dir ' + (dir > 0 ? 'up' : 'down') }, dir > 0 ? '▲ Wer Stimmen kriegt, steigt.' : '▼ Wer Stimmen kriegt, fällt.');
   const since = v => S.last ? pct(v) + ' bei der letzten Frage' : 'Startkurs';
 
@@ -631,9 +769,7 @@ details ul { list-style: disc; padding-left: 20px; }
     const me = member(S.me), v = move(me), price = el('p', { class: 'price num' }, eur(me.price));
     if (climb) roll(price, before(me), me.price, eur, 250);
     return [
-      el('p', { class: 's' }, 'Deine Aktie'),
-      price,
-      el('p', { class: 'num ' + cls(v) }, since(v)),
+      el('div', { class: 'me' }, camera(), el('div', {}, el('p', { class: 's' }, 'Deine Aktie'), price, el('p', { class: 'num ' + cls(v) }, since(v)))),
       chart(me.history.slice(-14), 340, 104, cls(v), 'Dein Kurs, jetzt ' + eur(me.price))
     ];
   }
@@ -653,13 +789,15 @@ details ul { list-style: disc; padding-left: 20px; }
       el('h2', {}, n === 1 ? 'Noch zwei Leute, dann geht’s los' : 'Noch eine Person, dann geht’s los'),
       el('p', {}, 'Schick den Link in eure Gruppe oder sag den Code an:'),
       el('p', { class: 'code' }, S.group.code),
-      btn('main', 'Freunde einladen', invite)
+      btn('main', 'Freunde einladen', invite),
+      !member(S.me).pic && btn('wide', 'Profilbild aussuchen', changePicture)
     ];
     if (!r && !S.last) return [
       el('h2', {}, 'Alle da?'),
       el('p', {}, 'Ihr seid zu ' + (['dritt', 'viert', 'fünft', 'sechst', 'siebt', 'acht'][n - 3] || n) + '. Die erste Frage wird aufgelöst, sobald alle abgestimmt haben. Danach kommt jeden Tag eine.'),
       btn('main', 'Börse eröffnen', async () => { if (await act(() => api.next(0)) && S.round && !S.round.mine) go('ask'); }),
-      btn('wide', 'Noch jemanden einladen', invite)
+      btn('wide', 'Noch jemanden einladen', invite),
+      !member(S.me).pic && btn('wide', 'Profilbild aussuchen', changePicture)
     ];
 
     const tag = r && el('p', { class: 's' }, [party ? 'Frage ' + r.nr : 'Frage des Tages', r.closes && !first && left(r.closes)].filter(Boolean).join(' · '));
@@ -670,21 +808,33 @@ details ul { list-style: disc; padding-left: 20px; }
       btn('main', 'Abstimmen', () => go('ask')),
       r.voted.length > 0 && el('p', { class: 's gap' }, r.voted.length + ' von ' + n + (r.voted.length === 1 ? ' hat' : ' haben') + ' schon abgestimmt.')
     ];
-    if (r) {
-      const missing = S.members.filter(m => !r.voted.includes(m.id) && (m.here || !party)).map(m => m.name);
-      const wait = missing.length ? (missing.length === 1 ? 'Es fehlt noch ' : 'Es fehlen noch ') + names(few(missing)) + '. ' : party ? 'Gerade hat sonst keiner die App offen.' : 'Alle haben abgestimmt. ';
-      return [
-        tag,
-        el('p', { class: 'done' }, r.question),
-        el('div', {}, el('span', { class: 's' }, 'Du hast ' + nameOf(r.mine) + ' gewählt. ', wait, !party && (first ? 'Sobald alle dabei sind, kommt das Ergebnis.' : 'Aufgelöst wird ' + hour(r.closes) + '.')),
-          btn('', 'Ändern', () => go('ask'))),
-        party && r.voted.length > 1 && missing.length > 0 && btn('wide gap', 'Nicht länger warten', () => act(() => api.resolve(r.nr)))
-      ];
-    }
+    if (r) return [
+      el('div', { class: 'bar' }, el('span', { class: 's' }, party ? 'Frage ' + r.nr : 'Frage des Tages'), el('span', { class: 'up in' }, '✓ Du bist dabei')),
+      el('p', { class: 'done' }, r.question),
+      slip(r),
+      party && r.voted.length > 1 && r.voted.length < n && btn('wide', 'Nicht länger warten', () => act(() => api.resolve(r.nr))),
+      btn('wide', 'Stimme oder Geld ändern', () => go('ask'))
+    ];
     return [ // im Tagesmodus ist die Frage durch
       el('span', {}, el('span', { class: 's' }, 'Nächste Frage'), el('br'), el('strong', {}, hour(S.next))),
       el('span', { class: 's' }, left(S.next))
     ];
+  }
+
+  // Was du gerade laufen hast: deine Stimme, dein Geld und wann das Ergebnis kommt
+  function slip(r) {
+    const n = S.members.length, party = S.group.mode === 'party', soon = party || r.nr === 1, up = r.dir > 0;
+    const vote = member(r.mine), held = S.invest && member(S.invest), cash = member(S.me).money;
+    const line = (pic, title, text) => el('li', {}, pic, el('span', {}, el('strong', {}, title), el('br'), el('span', { class: 's' }, text)));
+    const missing = S.members.filter(m => !r.voted.includes(m.id) && (m.here || !party)).map(m => m.name);
+    const wait = missing.length ? (missing.length === 1 ? 'Es fehlt noch ' : 'Es fehlen noch ') + names(few(missing)) + '.' : party ? 'Gerade hat sonst keiner die App offen.' : 'Alle haben abgestimmt.';
+    const rest = soon ? '' : left(r.closes);
+    return el('ul', { class: 'ticket' },
+      vote && line(face(vote), 'Deine Stimme: ' + vote.name, 'Das ' + (up ? 'schiebt' : 'drückt') + ' die ' + vote.name + '-Aktie nach ' + (up ? 'oben' : 'unten') + '.'),
+      held && line(face(held), 'Dein Geld: ' + coins(cash) + ' in ' + held.name,
+        'Wenn alle ' + held.name + ' wählen, ' + (up ? 'kriegst du ' : 'verlierst du ') + coins(cash * 0.2 * (n - 1) / n) + (up ? ' dazu.' : '.')),
+      line(el('span', { class: 'av count num' }, r.voted.length + '/' + n), soon ? 'Ergebnis, sobald alle dran waren' : 'Ergebnis ' + hour(r.closes),
+        (rest && rest[0].toUpperCase() + rest.slice(1).replace(/\.?$/, '. ')) + wait + (soon && r.closes ? ' Spätestens ' + hour(r.closes) + ' ist Schluss.' : '')));
   }
 
   const more = () => [S.last && btn('', 'Letztes Ergebnis', () => go('result')), btn('', 'Eigene Frage', () => go('own'))];
@@ -764,7 +914,7 @@ details ul { list-style: disc; padding-left: 20px; }
       el('p', { class: 'gap' }, r.dir > 0 ? 'Wer heute Stimmen kriegt, steigt, und dein Geld steigt mit.' : 'Wer heute Stimmen kriegt, fällt. Investier also in jemanden, den keiner wählt.'),
       holders(async id => {
         const vote = picked;
-        if (await act(() => api.vote(r.nr, vote, id), () => { if (pushed) { pushed = false; history.back(); } view = 'home'; picked = null; }) && view === 'home') say('Deine Stimme ist drin.');
+        await act(() => api.vote(r.nr, vote, id), () => { if (pushed) { pushed = false; history.back(); } view = 'home'; picked = null; });
       })
     ];
   }
@@ -782,22 +932,22 @@ details ul { list-style: disc; padding-left: 20px; }
     const missed = r.missed.filter(id => id !== S.me && member(id)).map(nameOf);
     const tied = star || top.length > 4 ? [] : top.map(member);
     const price = star && el('strong', { class: 'num' }, eur(star.price));
-    if (star) roll(price, before(star), star.price, eur, 0);
+    if (star) roll(price, before(star), star.price, eur, star.history.length > 2 ? 650 : 150);
     const mine = r.mine;
     return [
       el('p', { class: 's' }, r.question),
-      heading(head, star && look),
-      star && chart(star.history.slice(-14), 340, 180, look + ' tall', 'Kursverlauf, jetzt ' + eur(star.price)),
+      heading(head, star && look + ' late'),
+      star && chart(star.history.slice(-10), 340, 200, look + ' tall', 'Kursverlauf, jetzt ' + eur(star.price), face(star)),
       star && el('p', { class: 'gap' }, star.id === S.me ? 'Deine Aktie: ' : star.name + '-Aktie: ', price),
       tied.length > 0 && el('div', { class: 'duo' }, tied.map(m => el('div', {},
         el('p', {}, el('strong', {}, nameOf(m.id)), ' ', el('span', { class: 'num ' + look }, pct(move(m)))),
-        chart(m.history.slice(-10), 160, 104, look, 'Kursverlauf von ' + nameOf(m.id) + ', jetzt ' + eur(m.price))))),
+        chart(m.history.slice(-6), 160, 124, look + ' mini', 'Kursverlauf von ' + nameOf(m.id) + ', jetzt ' + eur(m.price), face(m))))),
       el('ul', { class: 'tally' }, counts.map(([id, n]) => el('li', {},
-        el('span', {}, nameOf(id)),
+        face(member(id)), el('span', {}, nameOf(id)),
         el('i', { class: look, style: 'width:' + Math.round(n / r.voters * 100) + '%' }),
         el('span', { class: 'num' }, votes(n))))),
-      mine && mine.held && el('div', { class: 'sum' },
-        el('span', {}, 'Dein Geld war in ' + nameOf(mine.held), el('br'), el('span', { class: 's' }, 'Jetzt hast du ' + coins(member(S.me).money))),
+      mine && mine.held && el('div', { class: 'sum' }, member(mine.held) && face(member(mine.held)),
+        el('span', { class: 'grow' }, 'Dein Geld war in ' + nameOf(mine.held), el('br'), el('span', { class: 's' }, 'Jetzt hast du ' + coins(member(S.me).money))),
         el('strong', { class: 'num ' + (mine.delta <= -0.5 ? 'down' : mine.delta >= 0.5 ? 'up' : 'flat') }, gain(mine.delta))),
       !r.voted && el('p', { class: 'gap' }, 'Du hast nicht abgestimmt.' + (r.missed.includes(S.me) ? ' Das kostet deine Aktie 3\u00a0%.' : '')),
       missed.length > 0 && el('p', { class: 's gap' }, names(few(missed)) + (missed.length === 1 ? ' hat' : ' haben') + ' nicht abgestimmt: −3\u00a0%.'),
@@ -810,10 +960,10 @@ details ul { list-style: disc; padding-left: 20px; }
   function stock() {
     const m = member(person), v = move(m);
     return [
-      el('div', { class: 'head' }, face(m), heading(m.id === S.me ? 'Deine Aktie' : m.name)),
+      el('div', { class: 'head' }, m.id === S.me ? camera() : face(m), heading(m.id === S.me ? 'Deine Aktie' : m.name)),
       el('p', { class: 'price num' }, eur(m.price)),
       el('p', { class: 'num ' + cls(v) }, since(v)),
-      chart(m.history, 340, 180, cls(v) + ' tall', 'Kursverlauf, jetzt ' + eur(m.price)),
+      chart(m.history, 340, 200, cls(v) + ' tall', 'Kursverlauf, jetzt ' + eur(m.price)),
       m.id !== S.me && (S.invest === m.id
         ? el('p', { class: 'gap' }, 'Hier ist dein Geld gerade: ', el('strong', { class: 'num' }, coins(member(S.me).money)))
         : btn('main', 'In ' + m.name + ' investieren', () => put(m.id)))
@@ -880,6 +1030,9 @@ details ul { list-style: disc; padding-left: 20px; }
       el('p', { class: 'lab' }, 'Wie spielt ihr?'),
       choice([['daily', 'Eine Frage am Tag'], ['party', 'Party: Frage nach Frage']], S.group.mode, async m => { if (!await act(() => api.mode(m)) && S && parts.has('group')) { parts.get('group').key = null; render(); } }, 'pair'),
       el('p', { class: 's gap' }, party ? 'Aufgelöst wird, sobald alle abgestimmt haben, die gerade die App offen haben.' : 'Die Frage kommt um 8 Uhr, aufgelöst wird um 22 Uhr.'),
+      el('div', { class: 'line me' }, camera(), el('div', {}, el('strong', {}, member(S.me).name), el('br'),
+        el('span', { class: 's' }, faces[S.me] ? 'Tipp auf dein Bild, um es zu ändern.' : 'Tipp auf den Kreis und nimm ein Foto von dir.', ' Es sieht nur eure Gruppe.'))),
+      faces[S.me] && btn('wide', 'Profilbild löschen', () => setPicture(null)),
       el('div', { class: 'line' },
         el('details', {}, el('summary', {}, 'Regeln'), el('ul', {}, [
           'Alle Stimmen zusammen bewegen 20\u00a0%. Hast du die Hälfte der Stimmen, sind das 10\u00a0%.',
@@ -893,7 +1046,7 @@ details ul { list-style: disc; padding-left: 20px; }
           el('summary', {}, 'Als App aufs Handy'),
           el('p', {}, 'Lass das hier offen und tipp im Browser auf Teilen, dann auf „Zum Home-Bildschirm“. So bist du in der App gleich wieder du selbst.')),
         el('details', {}, el('summary', {}, 'Aussteigen'),
-          el('p', {}, 'Deine Aktie, dein Kurs und deine Stimmen werden gelöscht. Das lässt sich nicht rückgängig machen.'),
+          el('p', {}, 'Deine Aktie, dein Bild, dein Kurs und deine Stimmen werden gelöscht. Das lässt sich nicht rückgängig machen.'),
           btn('wide down', 'Meine Aktie löschen', leave)))
     ];
   }
@@ -916,6 +1069,7 @@ details ul { list-style: disc; padding-left: 20px; }
       delete all[here.code];
       store.set('boerse', all);
       store.set('boerse-jetzt', null);
+      store.set('boerse-bilder-' + here.code, {});
       setUrl('');
       start();
       say('Deine Aktie ist gelöscht.');
