@@ -1,0 +1,12 @@
+{
+  "name": "Freunde-Börse",
+  "short_name": "Börse",
+  "lang": "de",
+  "display": "standalone",
+  "background_color": "#f0efec",
+  "theme_color": "#f0efec",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
